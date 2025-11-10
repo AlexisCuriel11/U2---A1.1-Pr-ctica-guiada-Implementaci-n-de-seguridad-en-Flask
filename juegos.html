@@ -1,0 +1,45 @@
+{% extends "maestra.html" %}
+{% block titulo %}Lista{% endblock %}
+{% block contenido %}
+<div class="level">
+  <div class="level-left">
+    <h1 class="title">Videojuegos</h1>
+  </div>
+  <div class="level-right">
+    {% if current_user.is_authenticated %}
+      <a class="button is-success" href="{{ url_for('form_agregar') }}">Agregar</a>
+    {% endif %}
+  </div>
+</div>
+
+<table class="table is-fullwidth is-striped">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Precio</th>
+      <th style="width: 220px;">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for juego in juegos %}
+    <tr>
+      <td>{{ juego.nombre }}</td>
+      <td>{{ juego.descripcion }}</td>
+      <td>{{ "%.2f"|format(juego.precio) }}</td>
+      <td>
+        {% if current_user.is_authenticated %}
+          <a class="button is-small is-info" href="{{ url_for('form_editar', id=juego.id) }}">Editar</a>
+          <form class="is-inline" action="{{ url_for('eliminar') }}" method="post" onsubmit="return confirm('¿Eliminar?');">
+            <input type="hidden" name="id" value="{{ juego.id }}">
+            <button class="button is-small is-danger">Eliminar</button>
+          </form>
+        {% else %}
+          <em>Inicia sesión para editar/eliminar</em>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

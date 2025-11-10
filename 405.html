@@ -1,0 +1,9 @@
+{% extends "maestra.html" %}
+{% block titulo %}Error 405{% endblock %}
+{% block contenido %}
+<section class="section has-text-centered">
+  <h1 class="title">405 — Método no permitido</h1>
+  <p>El método HTTP usado no está permitido para esta ruta.</p>
+  <a class="button is-link mt-4" href="{{ url_for('juegos') }}">Volver al inicio</a>
+</section>
+{% endblock %}

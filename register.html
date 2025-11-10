@@ -1,0 +1,26 @@
+{% extends "maestra.html" %}
+{% block titulo %}Registrarme{% endblock %}
+{% block contenido %}
+<h1 class="title">Crear cuenta</h1>
+
+<form method="post">
+  <div class="field">
+    <label class="label">Usuario</label>
+    <div class="control">
+      <input class="input" name="username" required>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Contraseña</label>
+    <div class="control">
+      <input class="input" name="password" type="password" required>
+    </div>
+  </div>
+
+  <div class="field mt-3">
+    <button class="button is-success">Crear cuenta</button>
+    <a class="button" href="{{ url_for('login') }}">Iniciar sesión</a>
+  </div>
+</form>
+{% endblock %}

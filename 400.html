@@ -1,0 +1,9 @@
+{% extends "maestra.html" %}
+{% block titulo %}Error 400{% endblock %}
+{% block contenido %}
+<section class="section has-text-centered">
+  <h1 class="title">400 — Solicitud inválida</h1>
+  <p>La solicitud no pudo procesarse. Verifica los parámetros enviados.</p>
+  <a class="button is-link mt-4" href="{{ url_for('juegos') }}">Volver al inicio</a>
+</section>
+{% endblock %}

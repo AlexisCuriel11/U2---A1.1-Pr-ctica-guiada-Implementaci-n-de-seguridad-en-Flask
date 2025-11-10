@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>CRUD Juegos - {% block titulo %}{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.2/css/bulma.min.css">
+</head>
+<body>
+  <nav class="navbar is-warning">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="{{ url_for('juegos') }}">Juegos</a>
+    </div>
+
+    <div class="navbar-menu">
+      <div class="navbar-start">
+        <!-- 🔽 Menú desplegable para probar errores -->
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link">Probar errores ⚙️</a>
+          <div class="navbar-dropdown is-boxed">
+            <a class="navbar-item" href="{{ url_for('videogame_detail', id=1) }}">Solicitud inválida (400)</a>
+            <a class="navbar-item" href="/noexiste">Página no encontrada (404)</a>
+            <a class="navbar-item" href="#" onclick="fetch('/juegos', {method:'POST'}); return false;">Método no permitido (405)</a>
+            <a class="navbar-item" href="{{ url_for('boom') }}">Error interno (500)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="navbar-end">
+        <div class="navbar-item">
+          {% if current_user.is_authenticated %}
+            <span class="mr-3">Hola, {{ current_user.username }}</span>
+            <a class="button is-light" href="{{ url_for('logout') }}">Cerrar sesión</a>
+          {% else %}
+            <a class="button is-primary" href="{{ url_for('login') }}">Ingresar</a>
+            <a class="button is-light ml-2" href="{{ url_for('register') }}">Registrarme</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      {% with msgs = get_flashed_messages() %}
+        {% if msgs %}
+          <div class="notification is-info">
+            {% for m in msgs %}
+              <div>{{ m }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block contenido %}{% endblock %}
+    </div>
+  </section>
+</body>
+</html>

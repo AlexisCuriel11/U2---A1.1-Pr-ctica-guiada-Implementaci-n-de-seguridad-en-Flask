@@ -1,0 +1,22 @@
+{% extends "maestra.html" %}
+{% block titulo %}Editar{% endblock %}
+{% block contenido %}
+<h1 class="title">Editar juego</h1>
+<form method="post" action="{{ url_for('actualizar') }}">
+  <input type="hidden" name="id" value="{{ juego.id }}">
+  <div class="field">
+    <label class="label">Nombre</label>
+    <div class="control"><input class="input" name="nombre" value="{{ juego.nombre }}" required></div>
+  </div>
+  <div class="field">
+    <label class="label">Descripción</label>
+    <div class="control"><input class="input" name="descripcion" value="{{ juego.descripcion }}" required></div>
+  </div>
+  <div class="field">
+    <label class="label">Precio</label>
+    <div class="control"><input class="input" name="precio" type="number" step="0.01" value="{{ juego.precio }}" required></div>
+  </div>
+  <button class="button is-success">Guardar</button>
+  <a class="button" href="{{ url_for('juegos') }}">Volver</a>
+</form>
+{% endblock %}

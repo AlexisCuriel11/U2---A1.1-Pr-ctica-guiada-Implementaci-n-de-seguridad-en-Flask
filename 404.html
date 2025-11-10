@@ -1,0 +1,9 @@
+{% extends "maestra.html" %}
+{% block titulo %}Error 404{% endblock %}
+{% block contenido %}
+<section class="section has-text-centered">
+  <h1 class="title">404 — Página no encontrada</h1>
+  <p>La ruta solicitada no existe o fue movida.</p>
+  <a class="button is-link mt-4" href="{{ url_for('juegos') }}">Volver al inicio</a>
+</section>
+{% endblock %}
